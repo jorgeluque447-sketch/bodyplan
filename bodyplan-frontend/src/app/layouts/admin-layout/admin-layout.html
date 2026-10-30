@@ -1,0 +1,30 @@
+<div class="app">
+  <aside class="side">
+    <div class="logo">Body<em>Plan</em></div>
+
+    <nav class="nav">
+      <a routerLink="panel" routerLinkActive="on">Panel general</a>
+      <a routerLink="reportes" routerLinkActive="on">Reportes de coaches</a>
+      <a routerLink="coaches" routerLinkActive="on">Coaches</a>
+      <a routerLink="clientes" routerLinkActive="on">Clientes</a>
+      <a routerLink="ejercicios" routerLinkActive="on">Catálogo de ejercicios</a>
+      <a routerLink="membresias" routerLinkActive="on">Membresías</a>
+    </nav>
+
+    <button type="button" class="out" (click)="cerrarSesion()">Cerrar sesión</button>
+  </aside>
+
+  <div class="main">
+    <div class="barra-superior">
+      <div class="chip">
+        <div>
+          <b>{{ auth.sesion()?.nombre }}</b>
+          <small>Administrador · Gimnasio Central</small>
+        </div>
+        <div class="av">{{ iniciales }}</div>
+      </div>
+    </div>
+
+    <router-outlet />
+  </div>
+</div>

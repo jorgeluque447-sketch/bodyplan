@@ -1,0 +1,26 @@
+<div class="mod on">
+  <form (ngSubmit)="guardar()">
+    <h3>Asignar "{{ rutina.nombre }}"</h3>
+
+    <label>
+      Cliente
+      <select name="idCliente" [(ngModel)]="idClienteSeleccionado" required>
+        <option [ngValue]="null">Selecciona un cliente</option>
+        @for (c of clientes(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }} {{ c.apePaterno }}</option>
+        }
+      </select>
+    </label>
+
+    @if (error()) {
+      <p class="error-general">{{ error() }}</p>
+    }
+
+    <div class="bt">
+      <button type="button" class="btn ghost" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn" [disabled]="!idClienteSeleccionado || guardando()">
+        {{ guardando() ? 'Asignando...' : 'Asignar' }}
+      </button>
+    </div>
+  </form>
+</div>

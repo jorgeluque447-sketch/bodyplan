@@ -1,0 +1,144 @@
+@use '../../../../styles/tokens' as *;
+
+.top {
+  margin-bottom: $space-4;
+
+  h2 {
+    font-size: 34px;
+  }
+
+  p {
+    margin: 2px 0 0;
+    color: var(--color-texto-mute);
+  }
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: $space-3;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: $radius-md;
+  padding: $space-3;
+
+  h3 {
+    font-size: 24px;
+    margin-bottom: 2px;
+  }
+
+  .sub {
+    color: var(--color-texto-mute);
+    font-size: 14px;
+    margin: 0 0 $space-3;
+  }
+}
+
+.fg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+  margin-top: $space-3;
+}
+
+.w2 {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 14px;
+  color: var(--color-texto-mute);
+  display: block;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: $space-1;
+  padding: 10px;
+  border: 1.5px solid var(--color-borde);
+  border-radius: $radius-sm;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: 15px $font-base;
+  min-height: 42px;
+}
+
+.up {
+  border: 2px dashed var(--color-borde);
+  border-radius: $radius-md;
+  padding: $space-3;
+  text-align: center;
+  color: var(--color-texto-mute);
+  cursor: pointer;
+  margin-top: $space-1;
+
+  &:hover {
+    border-color: var(--color-acento);
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 140px;
+    border-radius: $radius-sm;
+  }
+}
+
+.error-general {
+  background: #3d1517;
+  color: #ff8a8e;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  margin: $space-3 0 0;
+  font-size: 14px;
+}
+
+.exito {
+  background: #12321f;
+  color: #5be3a0;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  margin: $space-3 0 0;
+  font-size: 14px;
+}
+
+.bt {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: $space-3;
+}
+
+.btn {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: var(--color-acento);
+  color: var(--color-on-acento);
+  font: 700 16px $font-display;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.lista-ultimas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--color-borde);
+    font-size: 15px;
+  }
+}

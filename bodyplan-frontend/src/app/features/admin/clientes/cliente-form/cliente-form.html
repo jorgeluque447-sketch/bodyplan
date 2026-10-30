@@ -1,0 +1,87 @@
+<div class="mod on">
+  <form (ngSubmit)="guardar()" #f="ngForm">
+    <h3>{{ modoEdicion ? 'Editar cliente' : 'Nuevo cliente' }}</h3>
+
+    <div class="fg">
+      <label>
+        Nombres
+        <input name="nombre" [(ngModel)]="nombre" required />
+        @if (erroresCampo()['nombre']) {
+          <small class="campo-error">{{ erroresCampo()['nombre'] }}</small>
+        }
+      </label>
+
+      <label>
+        Apellido paterno
+        <input name="apePaterno" [(ngModel)]="apePaterno" required />
+      </label>
+
+      <label>
+        Apellido materno
+        <input name="apeMaterno" [(ngModel)]="apeMaterno" required />
+      </label>
+
+      <label>
+        DNI
+        <input name="dni" [(ngModel)]="dni" required maxlength="8" />
+        @if (erroresCampo()['dni']) {
+          <small class="campo-error">{{ erroresCampo()['dni'] }}</small>
+        }
+      </label>
+
+      <label>
+        Teléfono
+        <input name="telefono" [(ngModel)]="telefono" required maxlength="9" />
+      </label>
+
+      <label class="w2">
+        Correo
+        <input name="correo" type="email" [(ngModel)]="correo" required />
+        @if (erroresCampo()['correo']) {
+          <small class="campo-error">{{ erroresCampo()['correo'] }}</small>
+        }
+      </label>
+
+      @if (!modoEdicion) {
+        <label class="w2">
+          Contraseña temporal
+          <input name="password" type="text" [(ngModel)]="password" required />
+        </label>
+      }
+
+      <label>
+        Objetivo
+        <select name="objetivo" [(ngModel)]="objetivo">
+          <option value="">Sin definir</option>
+          <option value="Pérdida de grasa">Pérdida de grasa</option>
+          <option value="Hipertrofia">Hipertrofia</option>
+          <option value="Fuerza">Fuerza</option>
+          <option value="Salud general">Salud general</option>
+        </select>
+      </label>
+
+      @if (!modoEdicion) {
+        <label>
+          Coach asignado
+          <select name="idCoach" [(ngModel)]="idCoach">
+            <option [ngValue]="null">Sin asignar</option>
+            @for (c of coachesDisponibles(); track c.id) {
+              <option [ngValue]="c.id">{{ c.nombre }} {{ c.apePaterno }} · {{ c.especialidad }}</option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="error-general">{{ error() }}</p>
+    }
+
+    <div class="bt">
+      <button type="button" class="btn ghost" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn" [disabled]="f.invalid || guardando()">
+        {{ guardando() ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</div>

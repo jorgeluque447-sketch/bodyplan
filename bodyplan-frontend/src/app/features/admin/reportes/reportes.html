@@ -1,0 +1,56 @@
+<div class="top">
+  <div>
+    <h2>Reportes de coaches</h2>
+    <p>Calculado con el progreso real de sus clientes</p>
+  </div>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else {
+  <div class="card">
+    <h3>Desempeño de coaches</h3>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Coach</th>
+            <th>Clientes</th>
+            <th>Con progreso</th>
+            <th>Cumplimiento</th>
+            <th>Calificación</th>
+            <th>Inactivos</th>
+            <th>Puntaje</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of coaches(); track c.idCoach) {
+            <tr>
+              <td><b>{{ c.nombre }}</b></td>
+              <td>{{ c.clientes }}</td>
+              <td>{{ c.conProgreso }}</td>
+              <td>{{ c.porcentajeCumplimiento }}%</td>
+              <td>{{ c.calificacionPromedio ? (c.calificacionPromedio | number: '1.1-1') : '—' }}</td>
+              <td>{{ c.inactivos }}</td>
+              <td><span class="p" [class]="claseDe(c.puntaje)">{{ c.puntaje }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Puntaje por coach</h3>
+    <p class="sub">Mayor es mejor</p>
+    <div class="barras">
+      @for (c of coaches(); track c.idCoach) {
+        <div class="barra-col">
+          <span class="valor">{{ c.puntaje }}</span>
+          <div class="barra" [style.height.%]="(c.puntaje / maxPuntaje()) * 78"></div>
+          <span class="etiqueta">{{ c.nombre }}</span>
+        </div>
+      }
+    </div>
+  </div>
+}

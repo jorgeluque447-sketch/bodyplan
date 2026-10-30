@@ -1,0 +1,77 @@
+<div class="top">
+  <div>
+    <h2>Mi rutina y plan</h2>
+    <p>Lo que tu coach te asignó</p>
+  </div>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (sinRutina()) {
+  <div class="card">
+    <p>Todavía no tienes una rutina asignada. Tu coach te la asignará pronto.</p>
+  </div>
+} @else if (rutina()) {
+  <div class="routine-layout">
+    <div class="card schedule-card">
+      <h3>Entrenamiento de hoy · {{ rutina()!.nombre }}</h3>
+      <p class="sub">Anota lo que hiciste en cada ejercicio</p>
+
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Ejercicio</th>
+              <th>Series</th>
+              <th>Reps</th>
+              <th>Descanso</th>
+              <th>Hecho</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of filas(); track $index) {
+              <tr>
+                <td>{{ f.nombre }}</td>
+                <td>{{ f.series }}</td>
+                <td>{{ f.repeticiones }}</td>
+                <td>{{ f.descansoSegundos }} s</td>
+                <td><input type="checkbox" [(ngModel)]="f.hecho" /></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pie">
+        @if (mensaje()) {
+          <span class="aviso">{{ mensaje() }}</span>
+        } @else {
+          <span></span>
+        }
+        <button class="btn" (click)="guardarSesion()" [disabled]="registrando()">
+          {{ registrando() ? 'Guardando...' : 'Guardar sesión' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Mi horario</h3>
+      <p class="sub">Definido por tu coach</p>
+      @if (perfil()?.horarioTexto) {
+        <p class="texto-libre">{{ perfil()!.horarioTexto }}</p>
+      } @else {
+        <p>Tu coach todavía no definió tu horario.</p>
+      }
+    </div>
+  </div>
+
+  <div class="card nutrition-card">
+    <h3>Mi nutrición</h3>
+    <p class="sub">Plan definido por tu coach</p>
+    @if (perfil()?.nutricionTexto) {
+      <p class="texto-libre">{{ perfil()!.nutricionTexto }}</p>
+    } @else {
+      <p>Tu coach todavía no definió tu plan de nutrición.</p>
+    }
+  </div>
+}

@@ -1,0 +1,121 @@
+@use '../../../../../styles/tokens' as *;
+
+.mod {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: $space-3;
+}
+
+form {
+  background: var(--color-tarjeta);
+  color: var(--color-texto);
+  border-radius: $radius-md;
+  padding: $space-4;
+  width: min(680px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+}
+
+h3 {
+  font-size: 28px;
+  margin-bottom: $space-3;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--color-texto-mute);
+  margin-bottom: $space-3;
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: $space-1;
+  padding: 10px;
+  border: 1.5px solid var(--color-borde);
+  border-radius: $radius-sm;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: 15px $font-base;
+}
+
+.etiqueta {
+  font-size: 13px;
+  color: var(--color-texto-mute);
+  margin-bottom: $space-2;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 2fr 0.8fr 1fr 1fr auto;
+  gap: $space-1;
+  margin-bottom: $space-2;
+  align-items: center;
+
+  input,
+  select {
+    margin-top: 0;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.quitar {
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  border-radius: $radius-sm;
+  color: #e5484d;
+  padding: 10px;
+}
+
+.btn-agregar {
+  background: transparent;
+  border: 1.5px dashed var(--color-borde);
+  border-radius: $radius-sm;
+  color: var(--color-texto);
+  padding: 10px;
+  width: 100%;
+  margin-top: $space-1;
+}
+
+.error-general {
+  background: #ffe8e8;
+  color: #b3262b;
+  padding: $space-2 $space-3;
+  border-radius: $radius-sm;
+  margin: $space-3 0 0;
+  font-size: 14px;
+}
+
+.bt {
+  display: flex;
+  gap: $space-2;
+  justify-content: flex-end;
+  margin-top: $space-3;
+}
+
+.btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: $radius-sm;
+  background: var(--color-acento);
+  color: var(--color-on-acento);
+  font: 700 16px $font-display;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--color-texto);
+  border: 1.5px solid var(--color-borde);
+}

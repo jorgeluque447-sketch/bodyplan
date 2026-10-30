@@ -1,0 +1,117 @@
+<div class="top">
+  <div>
+    <h2>Mis clientes</h2>
+    <p>Clientes que tienes asignados</p>
+  </div>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (panel()) {
+  <div class="kpis">
+    <div class="kpi acento"><span>Clientes</span><b>{{ panel()!.clientes }}</b><small>Asignados a ti</small></div>
+    <div class="kpi"><span>Entrenaron hoy</span><b>{{ panel()!.entrenaronHoy }}</b><small>De {{ panel()!.clientes }}</small></div>
+    <div class="kpi"><span>Rutinas por renovar</span><b>{{ panel()!.rutinasPorRenovar }}</b><small>Vencen esta semana</small></div>
+    <div class="kpi alerta"><span>Sin registrar</span><b>{{ panel()!.sinRegistrar }}</b><small>Más de 7 días</small></div>
+  </div>
+
+  <div class="card">
+    <h3>Mis clientes</h3>
+    <p class="sub">Toca un cliente para ver su evolución</p>
+    @if (panel()!.filas.length === 0) {
+      <p>Todavía no tienes clientes asignados.</p>
+    } @else {
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Cliente</th><th>Rutina</th><th>Última sesión</th><th>Cumplimiento</th><th>Estado</th></tr></thead>
+          <tbody>
+            @for (f of panel()!.filas; track f.id) {
+              <tr>
+                <td><b>{{ f.nombre }}</b></td>
+                <td>{{ f.rutina }}</td>
+                <td>{{ f.ultimaSesion }}</td>
+                <td>{{ f.cumplimientoPorcentaje }}%</td>
+                <td><span class="p" [class]="claseEstado(f.estado)">{{ f.estado }}</span></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <div class="card">
+    <h3>Plan personalizado</h3>
+    <p class="sub">Crea la rutina, el horario y la nutrición de un cliente</p>
+
+    <div class="fg">
+      <label>Cliente
+        <select [(ngModel)]="idClientePlan">
+          <option [ngValue]="null">Selecciona un cliente</option>
+          @for (c of misClientesLista(); track c.id) { <option [ngValue]="c.id">{{ c.nombre }} {{ c.apePaterno }}</option> }
+        </select>
+      </label>
+      <label>Rutina base
+        <select [(ngModel)]="idRutinaPlan">
+          <option [ngValue]="null">Sin cambiar</option>
+          @for (r of misRutinasLista(); track r.id) { <option [ngValue]="r.id">{{ r.nombre }}</option> }
+        </select>
+      </label>
+      <label class="w2">Horario de entrenamiento
+        <input [(ngModel)]="horarioTexto" placeholder="Ej.: Lun-Vie 18:00, Mié 19:00" />
+      </label>
+      <label class="w2">Nutrición y recomendaciones
+        <textarea [(ngModel)]="nutricionTexto" rows="2" placeholder="Ej.: 4 comidas al día, 1.8 g de proteína por kg, 2.5 L de agua"></textarea>
+      </label>
+      <label>Meta de peso (kg)
+        <input type="number" [(ngModel)]="metaPesoKg" placeholder="75" />
+      </label>
+      <label>Meta de cintura (cm)
+        <input type="number" [(ngModel)]="metaCinturaCm" placeholder="82" />
+      </label>
+    </div>
+
+    @if (mensajePlan()) { <p class="aviso">{{ mensajePlan() }}</p> }
+
+    <button class="btn" [disabled]="!idClientePlan || guardandoPlan()" (click)="guardarPlan()">
+      {{ guardandoPlan() ? 'Guardando...' : 'Guardar plan' }}
+    </button>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Clientes por objetivo</h3>
+      <p class="sub">Qué buscan tus clientes</p>
+      @if (pastelPorObjetivo().length === 0) {
+        <p>Todavía no hay clientes.</p>
+      } @else {
+        <div class="pie-wrap">
+          <svg viewBox="0 0 42 42" class="pie">
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="var(--color-borde)" stroke-width="6" />
+            @for (s of pastelPorObjetivo(); track s.nombre) {
+              <circle cx="21" cy="21" r="15.9" fill="transparent" [attr.stroke]="s.color" stroke-width="6"
+                [attr.stroke-dasharray]="s.dasharray" [attr.stroke-dashoffset]="s.dashoffset" />
+            }
+          </svg>
+          <ul class="leyenda">
+            @for (s of pastelPorObjetivo(); track s.nombre) { <li><b class="pt" [style.background]="s.color"></b> {{ s.nombre }} · {{ s.cantidad }}</li> }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <div class="card">
+      <h3>Clientes atendidos por mes</h3>
+      <p class="sub">Cuántos entrenaron contigo</p>
+      <div class="barras">
+        @for (a of atendidosPorMes(); track a.mes) {
+          <div class="barra-col">
+            <span class="valor">{{ a.cantidad }}</span>
+            <div class="barra" [style.height.%]="(a.cantidad / maxAtendidos()) * 78"></div>
+            <span class="etiqueta">{{ a.mes }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,48 @@
+<div class="mod on">
+  <form (ngSubmit)="guardar()">
+    <h3>Registrar pago</h3>
+
+    <label>
+      Cliente
+      <select name="idCliente" [(ngModel)]="idCliente" required>
+        <option [ngValue]="null">Selecciona un cliente</option>
+        @for (c of clientes(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }} {{ c.apePaterno }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Plan
+      <select name="idPlan" [(ngModel)]="idPlan" required>
+        <option [ngValue]="null">Selecciona un plan</option>
+        @for (p of planes(); track p.id) {
+          <option [ngValue]="p.id">
+            {{ p.nombre }} · S/ {{ p.precio }} ({{ p.descuentoPorcentaje }}% dcto.)
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Medio de pago
+      <select name="medioPago" [(ngModel)]="medioPago" required>
+        <option value="EFECTIVO">Efectivo</option>
+        <option value="TARJETA">Tarjeta</option>
+        <option value="TRANSFERENCIA">Transferencia</option>
+        <option value="MERCADO_PAGO">Mercado Pago</option>
+      </select>
+    </label>
+
+    @if (error()) {
+      <p class="error-general">{{ error() }}</p>
+    }
+
+    <div class="bt">
+      <button type="button" class="btn ghost" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn" [disabled]="!idCliente || !idPlan || guardando()">
+        {{ guardando() ? 'Guardando...' : 'Registrar pago' }}
+      </button>
+    </div>
+  </form>
+</div>

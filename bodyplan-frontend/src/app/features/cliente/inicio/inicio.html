@@ -1,0 +1,87 @@
+<div class="top">
+  <div>
+    <h2>Hola, {{ auth.sesion()?.nombre }}</h2>
+    <p>Este es tu resumen de hoy</p>
+  </div>
+</div>
+
+@if (sinRutina()) {
+  <div class="card"><p>Todavía no tienes una rutina asignada. Tu coach te la asignará pronto.</p></div>
+} @else if (rutina()) {
+  <div class="hero">
+    <div>
+      <h3>Rutina de hoy · {{ rutina()!.nombre }}</h3>
+      <ul>
+        @for (e of rutina()!.ejercicios; track e.idEjercicio) { <li>{{ e.nombre }} · {{ e.series }} × {{ e.repeticiones }}</li> }
+      </ul>
+    </div>
+    <button class="btn grande" (click)="empezarEntrenamiento()" [disabled]="registrandoSesion()">
+      {{ registrandoSesion() ? 'Registrando...' : 'Empezar entrenamiento' }}
+    </button>
+  </div>
+  @if (mensajeSesion()) { <p class="aviso">{{ mensajeSesion() }}</p> }
+}
+
+@if (!cargando()) {
+  <div class="grid3">
+    <div class="card ctr">
+      <div class="etq">Esta semana</div>
+      <div class="ring" [style.--valor]="(sesionesEstaSemana() / 5) * 100"><b>{{ sesionesEstaSemana() }}/5</b></div>
+      <small>sesiones completas</small>
+    </div>
+
+    <div class="card ctr">
+      <div class="etq">Racha</div>
+      <div class="big">{{ racha() }}</div>
+      <small>días entrenando</small>
+    </div>
+
+    <div class="card">
+      <h3>Mis metas</h3>
+      <p class="sub">Qué tan cerca estás</p>
+      @if (perfil()?.metaPesoKg) {
+        <div class="meta-fila"><span>Peso</span><b>{{ pesoActual() ?? '—' }} / {{ perfil()!.metaPesoKg }} kg</b></div>
+        <div class="bar"><i [style.width.%]="porcentajeMetaPeso()"></i></div>
+      } @else {
+        <p>Tu coach todavía no definió una meta.</p>
+      }
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Mi progreso</h3>
+      <p class="sub">Peso por mes (kg)</p>
+      @if (mediciones().length === 0) {
+        <p>Todavía no tienes mediciones.</p>
+      } @else {
+        <div class="barras">
+          @for (m of mediciones().slice().reverse(); track m.id) {
+            <div class="barra-col">
+              <span class="valor">{{ m.peso }}</span>
+              <div class="barra" [style.height.%]="(m.peso / mediciones()[0].peso) * 78"></div>
+              <span class="etiqueta">{{ m.fecha }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="card ctr">
+      <h3>¿Cómo va tu coach?</h3>
+      <p class="sub">Califica a {{ perfil()?.coachNombre ?? 'tu coach' }}</p>
+      @if (calificacionEnviada()) {
+        <p class="aviso">¡Gracias por tu calificación!</p>
+      } @else {
+        <div class="estrellas">
+          @for (n of [1,2,3,4,5]; track n) {
+            <span class="estrella" [class.activa]="n <= puntajeEstrellas()" (click)="elegirEstrella(n)">★</span>
+          }
+        </div>
+        <button class="btn" [disabled]="puntajeEstrellas() === 0 || enviandoCalificacion()" (click)="enviarCalificacion()">
+          {{ enviandoCalificacion() ? 'Enviando...' : 'Enviar calificación' }}
+        </button>
+      }
+    </div>
+  </div>
+}

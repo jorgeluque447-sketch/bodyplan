@@ -1,0 +1,42 @@
+<div class="mod on">
+  <form (ngSubmit)="guardar()">
+    <h3>Nueva rutina</h3>
+
+    <label>
+      Nombre de la rutina
+      <input name="nombre" [(ngModel)]="nombre" required placeholder="Ej.: Fuerza A" />
+    </label>
+
+    <div class="filas-ejercicios">
+      <p class="etiqueta">Ejercicios</p>
+
+      @for (fila of filas; track $index) {
+        <div class="fila">
+          <select [(ngModel)]="fila.idEjercicio" [name]="'ej' + $index">
+            <option [ngValue]="null">Selecciona un ejercicio</option>
+            @for (e of ejerciciosDisponibles(); track e.id) {
+              <option [ngValue]="e.id">{{ e.nombre }} · {{ e.grupoMuscular }}</option>
+            }
+          </select>
+          <input type="number" [(ngModel)]="fila.series" [name]="'series' + $index" placeholder="Series" min="1" />
+          <input [(ngModel)]="fila.repeticiones" [name]="'reps' + $index" placeholder="Reps (ej: 10)" />
+          <input type="number" [(ngModel)]="fila.descansoSegundos" [name]="'desc' + $index" placeholder="Descanso (s)" />
+          <button type="button" class="quitar" (click)="quitarFila($index)">✕</button>
+        </div>
+      }
+
+      <button type="button" class="btn-agregar" (click)="agregarFila()">+ Agregar ejercicio</button>
+    </div>
+
+    @if (error()) {
+      <p class="error-general">{{ error() }}</p>
+    }
+
+    <div class="bt">
+      <button type="button" class="btn ghost" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn" [disabled]="!esValido || guardando()">
+        {{ guardando() ? 'Guardando...' : 'Crear rutina' }}
+      </button>
+    </div>
+  </form>
+</div>

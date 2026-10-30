@@ -1,0 +1,76 @@
+<div class="top">
+  <div>
+    <h2>Mi progreso</h2>
+    <p>Tu historial de mediciones</p>
+  </div>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (mediciones().length === 0) {
+  <p>Todavía no tienes mediciones registradas. Tu coach las registrará en tus próximas sesiones.</p>
+} @else {
+  <div class="grid2">
+    <div class="card">
+      <h3>Mediciones</h3>
+      <p class="sub">Tu historial</p>
+
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Peso</th>
+              <th>Cintura</th>
+              <th>Brazo</th>
+              <th>Cambio</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of mediciones(); track m.id) {
+              <tr>
+                <td>{{ m.fecha }}</td>
+                <td>{{ m.peso }} kg</td>
+                <td>{{ m.cintura ?? '—' }} cm</td>
+                <td>{{ m.brazo ?? '—' }} cm</td>
+                <td>
+                  @if (m.cambioRespectoAnterior !== null) {
+                    <span class="p" [class.ok]="m.cambioRespectoAnterior < 0" [class.warn]="m.cambioRespectoAnterior >= 0">
+                      {{ m.cambioRespectoAnterior > 0 ? '+' : '' }}{{ m.cambioRespectoAnterior }} kg
+                    </span>
+                  } @else {
+                    —
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Fotos</h3>
+      <p class="sub">Tu cambio</p>
+
+      <div class="fotos-comparacion">
+        <div class="foto-item">
+          <span>Antes</span>
+          @if (primeraMedicion()?.fotoUrl) {
+            <img [src]="progresoService.urlCompleta(primeraMedicion()!.fotoUrl)" alt="Antes" />
+          } @else {
+            <div class="sin-foto-grande">Sin foto</div>
+          }
+        </div>
+        <div class="foto-item">
+          <span>Ahora</span>
+          @if (ultimaMedicion()?.fotoUrl) {
+            <img [src]="progresoService.urlCompleta(ultimaMedicion()!.fotoUrl)" alt="Ahora" />
+          } @else {
+            <div class="sin-foto-grande">Sin foto</div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,207 @@
+@use '../../../../styles/tokens' as *;
+
+.top { 
+  margin-bottom: $space-4; 
+    h2 { 
+      font-size: clamp(32px, 3vw, 38px); 
+    } 
+    p { 
+      margin: 2px 0 0; 
+      color: var(--color-texto-mute); 
+    } 
+}
+
+.card { 
+  background: var(--color-tarjeta); 
+  border: 1px solid var(--color-borde); 
+  border-radius: $radius-md; 
+  padding: $space-3; 
+    h3 { 
+      font-size: 24px; 
+      margin-bottom: 2px; 
+    } 
+    .sub { 
+      color: var(--color-texto-mute); 
+      font-size: 14px; 
+      margin: 0 0 $space-3; 
+    } 
+}
+.ctr { 
+  text-align: center; 
+}
+
+.hero { 
+  background: var(--color-acento); 
+  color: #111; 
+  border-radius: $radius-lg; 
+  padding: $space-4; 
+  display: flex; 
+  justify-content: space-between; 
+  gap: $space-4; 
+  align-items: center; 
+  flex-wrap: wrap; 
+  margin-bottom: $space-3; 
+  box-shadow: 0 14px 30px rgba(255, 212, 0, 0.12);
+    h3 { 
+      font-size: 26px; 
+    } 
+    ul {
+      margin: $space-2 0 0; 
+      padding-left: 18px; 
+      } 
+  }
+.btn.grande { 
+  padding: $space-3 $space-4; 
+  border: 0; 
+  border-radius: $radius-md; 
+  background: #111; 
+  color: var(--color-acento); 
+  font: 700 18px $font-display; 
+  white-space: nowrap; 
+    &:disabled { 
+      opacity: 0.7; 
+    } 
+}
+.aviso { 
+  margin: 0 0 $space-3; 
+  padding: $space-2 $space-3; 
+  background: #12321f; 
+  color: #5be3a0; 
+  border-radius: $radius-sm; 
+}
+
+.grid3 { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: $space-3; 
+  margin-bottom: $space-3; 
+    @media (max-width: 900px) { 
+      grid-template-columns: 1fr; 
+    } 
+  }
+.grid2 {
+  display: grid; 
+  grid-template-columns: 1.5fr 1fr; 
+  gap: $space-3; 
+    @media (max-width: 900px) { 
+      grid-template-columns: 1fr; 
+    } 
+}
+
+.grid3 > .card,
+.grid2 > .card {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+  transition: border-color 160ms ease, transform 160ms ease;
+
+  &:hover {
+    border-color: rgba(255, 212, 0, 0.36);
+    transform: translateY(-2px);
+  }
+}
+
+.etq { 
+  color: var(--color-texto-mute); 
+  font-size: 14px; 
+}
+.ring { 
+  width: 110px; 
+  height: 110px; 
+  border-radius: 50%; 
+  margin: $space-2 auto;
+  background: conic-gradient(var(--color-acento) calc(var(--valor, 0) * 1%), #2c2c2c 0);
+  display: grid; 
+  place-items: center; b { 
+      width: 82px; height: 82px; 
+      border-radius: 50%; 
+      background: var(--color-tarjeta); 
+      display: grid; 
+      place-items: center; 
+      font: 700 24px $font-display; 
+    } 
+}
+.big { 
+  font: 700 56px/1 $font-display; 
+  color: var(--color-acento); 
+  margin: $space-2 0; 
+}
+
+.meta-fila { 
+  display: flex; 
+  justify-content: space-between; 
+  font-size: 15px; 
+  margin-bottom: 6px; 
+}
+.bar { 
+  height: 8px; 
+  border-radius: 4px; 
+  background: #2c2c2c; 
+  overflow: hidden; 
+  margin-bottom: $space-2; 
+    i { 
+      display: block; 
+      height: 100%; 
+      background: var(--color-acento); 
+    } 
+}
+
+.barras { 
+  display: flex; 
+  align-items: flex-end; 
+  gap: $space-2; 
+  height: 170px; 
+  padding-top: $space-3; 
+}
+.barra-col { 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: flex-end; 
+  align-items: center; 
+  height: 100%; 
+  font-size: 12px; 
+  color: var(--color-texto-mute); 
+}
+.valor { 
+  margin-bottom: 4px; 
+}
+.barra { 
+  width: 100%; 
+  background: var(--color-acento); 
+  border-radius: 6px 6px 0 0; 
+}
+.etiqueta { 
+  margin-top: 6px; 
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.estrellas { 
+  font-size: 32px; 
+  margin: $space-3 0; 
+    .estrella { 
+      color: #444; 
+      cursor: pointer; 
+      &.activa { 
+        color: var(--color-acento); 
+      } 
+    } 
+}
+.btn { 
+  padding: 10px 22px; 
+  border: 0; 
+  border-radius: $radius-sm; 
+  background: var(--color-acento); 
+  color: #111; 
+  font: 700 15px $font-display; 
+    &:disabled { 
+      opacity: 0.6; 
+    } 
+  }
+
+@media (max-width: 560px) {
+  .hero { padding: $space-3; }
+  .hero h3 { font-size: 23px; }
+  .btn.grande { width: 100%; white-space: normal; }
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .grid3 > .card:last-child { grid-column: 1 / -1; }
+}

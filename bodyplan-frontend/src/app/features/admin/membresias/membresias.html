@@ -1,0 +1,103 @@
+<div class="top">
+  <div>
+    <h2>Membresías</h2>
+    <p>Planes, vencimientos y pagos</p>
+  </div>
+  <button class="btn" (click)="abrirRegistrarPago()">Registrar pago</button>
+</div>
+
+<div class="planes">
+  @for (p of planes(); track p.id) {
+    <div class="tarjeta-plan">
+      <h3>{{ p.nombre }}</h3>
+      <div class="precio">S/ {{ p.precio }}</div>
+      <p class="sub">{{ p.descuentoPorcentaje }}% de descuento</p>
+      @if (p.beneficio) {
+        <p class="beneficio">{{ p.beneficio }}</p>
+      }
+    </div>
+  }
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Membresías por plan</h3>
+    <p class="sub">Clientes activos en cada plan</p>
+    @if (!cargando()) {
+      <div class="pie-wrap">
+        <svg viewBox="0 0 42 42" class="pie">
+          <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="var(--color-borde)" stroke-width="6" />
+          @for (plan of membresiasPorPlan(); track plan.nombre) {
+            <circle
+              cx="21" cy="21" r="15.9" fill="transparent" [attr.stroke]="plan.color" stroke-width="6"
+              [attr.stroke-dasharray]="plan.dasharray" [attr.stroke-dashoffset]="plan.dashoffset"
+            />
+          }
+        </svg>
+        <ul class="leyenda">
+          @for (plan of membresiasPorPlan(); track plan.nombre) {
+            <li><b class="pt" [style.background]="plan.color"></b>{{ plan.nombre }} · {{ plan.cantidad }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <div class="card ingresos-chart">
+    <h3>Ingresos por mes</h3>
+    <p class="sub">En soles (S/)</p>
+    <div class="barras">
+      @for (i of ingresos(); track i.mes) {
+        <div class="barra-col">
+          <span class="valor">{{ formatoIngreso(i.monto) }}</span>
+          <div class="barra" [style.height.%]="(i.monto / maxIngreso()) * 78"></div>
+          <span class="etiqueta">{{ i.mes }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="card detalle-card">
+  <h3>Detalle de membresías</h3>
+  <p class="sub">Inicio, vencimiento, descuentos y beneficios</p>
+
+  @if (cargando()) {
+    <p>Cargando...</p>
+  } @else {
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Plan</th>
+            <th>Inicio</th>
+            <th>Vence</th>
+            <th>Estado</th>
+            <th>Descuento</th>
+            <th>Premio o beneficio</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of detalle(); track m.idUsuario) {
+            <tr>
+              <td><b>{{ m.clienteNombre }}</b></td>
+              <td>{{ m.plan ?? '—' }}</td>
+              <td>{{ m.fechaInicio ?? '—' }}</td>
+              <td>{{ m.fechaFin ?? '—' }}</td>
+              <td><span class="p" [class]="claseEstado(m.estado)">{{ textoEstado(m.estado) }}</span></td>
+              <td>{{ m.descuentoPorcentaje === null ? '—' : m.descuentoPorcentaje + '%' }}</td>
+              <td>{{ m.beneficio ?? '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+
+
+@if (modalAbierto()) {
+  <app-registrar-pago (cerrado)="onModalCerrado($event)" />
+}

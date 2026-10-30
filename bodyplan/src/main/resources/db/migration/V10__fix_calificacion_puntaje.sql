@@ -1,0 +1,1 @@
+ALTER TABLE calificacion_coach MODIFY COLUMN puntaje INT NOT NULL;

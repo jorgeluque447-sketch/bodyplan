@@ -1,0 +1,52 @@
+<div class="top">
+  <div>
+    <h2>Mi desempeño</h2>
+    <p>Cómo te está yendo este mes</p>
+  </div>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (noHayDatos() || !miReporte()) {
+  <p>Todavía no hay datos suficientes para calcular tu desempeño.</p>
+} @else {
+  <div class="grid2">
+    <div class="card centro">
+      <h3>Tu puntaje del mes</h3>
+      <p class="sub">Sobre 100</p>
+      <div class="circulo" [style.--valor]="miReporte()!.puntaje">
+        <b>{{ miReporte()!.puntaje }}</b>
+      </div>
+      <span class="p" [class]="claseDe(miReporte()!.puntaje)">
+        {{ textoResumen(miReporte()!.puntaje) }}
+      </span>
+    </div>
+
+    <div class="card">
+      <h3>Cómo se calcula</h3>
+      <p class="sub">Tus indicadores</p>
+
+      <div class="indicador">
+        <div class="etq">Cumplimiento de clientes · {{ miReporte()!.porcentajeCumplimiento }}%</div>
+        <div class="barra"><i [style.width.%]="miReporte()!.porcentajeCumplimiento"></i></div>
+      </div>
+
+      @if (miReporte()!.calificacionPromedio !== null) {
+        <div class="indicador">
+          <div class="etq">Calificación promedio · {{ miReporte()!.calificacionPromedio }} de 5</div>
+          <div class="barra"><i [style.width.%]="(miReporte()!.calificacionPromedio! / 5) * 100"></i></div>
+        </div>
+      }
+
+      <div class="indicador">
+        <div class="etq">
+          Clientes activos sin abandonar ·
+          {{ miReporte()!.clientes - miReporte()!.inactivos }} de {{ miReporte()!.clientes }}
+        </div>
+        <div class="barra">
+          <i [style.width.%]="miReporte()!.clientes ? ((miReporte()!.clientes - miReporte()!.inactivos) / miReporte()!.clientes) * 100 : 0"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,64 @@
+<div class="top">
+  <div>
+    <h2>Coaches</h2>
+    <p>Gestiona a los entrenadores del gimnasio</p>
+  </div>
+</div>
+
+<div class="tool">
+  <input
+    [(ngModel)]="buscar"
+    (keyup.enter)="buscarAhora()"
+    placeholder="Buscar coach por nombre, DNI o correo"
+  />
+  <select aria-label="Filtrar coaches por especialidad" [ngModel]="especialidadFiltro()" (ngModelChange)="especialidadFiltro.set($event)">
+    <option value="">Todas las especialidades</option>
+    @for (especialidad of especialidades(); track especialidad) {
+      <option [value]="especialidad">{{ especialidad }}</option>
+    }
+  </select>
+  <button class="btn" (click)="abrirCrear()">+ Agregar coach</button>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (coachesFiltrados().length === 0) {
+  <p>No se encontraron coaches.</p>
+} @else {
+  <div class="lista">
+    @for (c of coachesFiltrados(); track c.id) {
+      <div class="fila">
+        <div class="nm">
+          <div class="av">{{ inicialesDe(c) }}</div>
+          <div>
+            <b>{{ c.nombre }} {{ c.apePaterno }}</b>
+            <small>DNI {{ c.dni }}</small>
+          </div>
+        </div>
+        <div>
+          {{ c.correo }}
+          <small>{{ c.telefono }}</small>
+        </div>
+        <div>
+          <span class="bd">ENTRENADOR</span>
+          <small>★ {{ c.especialidad }}</small>
+        </div>
+        <div>
+          <span class="dot" [class.ok]="c.activo"></span>
+          {{ c.activo ? 'Activo' : 'Inactivo' }}
+          <small>{{ c.horario }}</small>
+        </div>
+        <div class="acciones">
+          <button class="btn-ghost" (click)="abrirEditar(c)">Editar</button>
+          <button class="btn-ghost" (click)="alternarEstado(c)">
+            {{ c.activo ? 'Desactivar' : 'Activar' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+@if (modalAbierto()) {
+  <app-coach-form [coach]="coachEditando" (cerrado)="onModalCerrado($event)" />
+}

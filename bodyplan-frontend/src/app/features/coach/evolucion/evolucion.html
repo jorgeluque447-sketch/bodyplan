@@ -1,0 +1,98 @@
+<div class="top">
+  <div>
+    <h2>Evolución del cliente</h2>
+    <p>Selecciona un cliente para ver su progreso</p>
+  </div>
+</div>
+
+@if (cargandoClientes()) {
+  <p>Cargando clientes...</p>
+} @else if (clientes().length === 0) {
+  <p>Todavía no tienes clientes asignados.</p>
+} @else {
+  <select class="selector" [(ngModel)]="idClienteSeleccionado" (change)="onCambioCliente()">
+    @for (c of clientes(); track c.id) {
+      <option [ngValue]="c.id">{{ c.nombre }} {{ c.apePaterno }}</option>
+    }
+  </select>
+
+  @if (cargandoMediciones()) {
+    <p>Cargando mediciones...</p>
+  } @else if (mediciones().length === 0) {
+    <p>Este cliente todavía no tiene mediciones registradas.</p>
+  } @else {
+    <div class="grid2">
+  <div>
+    <div class="card">
+      <h3>{{ clienteActual()?.nombre }} · Mediciones</h3>
+      <p class="sub">Objetivo: {{ clienteActual()?.objetivo ?? 'Sin definir' }}</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Pecho</th><th>Brazo</th><th>Cambio</th></tr></thead>
+          <tbody>
+            @for (m of mediciones(); track m.id) {
+              <tr>
+                <td>{{ m.fecha }}</td><td>{{ m.peso }} kg</td><td>{{ m.cintura ?? '—' }} cm</td>
+                <td>{{ m.pecho ?? '—' }} cm</td><td>{{ m.brazo ?? '—' }} cm</td>
+                <td>
+                  @if (m.cambioRespectoAnterior !== null) {
+                    <span class="p" [class.ok]="m.cambioRespectoAnterior < 0" [class.warn]="m.cambioRespectoAnterior >= 0">
+                      {{ m.cambioRespectoAnterior > 0 ? '+' : '' }}{{ m.cambioRespectoAnterior }} kg
+                    </span>
+                  } @else { — }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px">
+      <h3>Peso por mes</h3>
+      <p class="sub">Evolución en kg</p>
+      <div class="barras">
+        @for (m of mediciones().slice().reverse(); track m.id) {
+          <div class="barra-col">
+            <span class="valor">{{ m.peso }}</span>
+            <div class="barra" [style.height.%]="(m.peso / mediciones()[0].peso) * 78"></div>
+            <span class="etiqueta">{{ m.fecha }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Meta vs actual</h3>
+    <p class="sub">Inicial · actual</p>
+    @if (primeraMedicion() && ultimaMedicion()) {
+      <ul class="lista-comparacion">
+        <li><span>Peso</span><b>{{ primeraMedicion()!.peso }} · {{ ultimaMedicion()!.peso }} kg</b></li>
+        @if (primeraMedicion()!.cintura && ultimaMedicion()!.cintura) {
+          <li><span>Cintura</span><b>{{ primeraMedicion()!.cintura }} · {{ ultimaMedicion()!.cintura }} cm</b></li>
+        }
+        @if (primeraMedicion()!.brazo && ultimaMedicion()!.brazo) {
+          <li><span>Brazo</span><b>{{ primeraMedicion()!.brazo }} · {{ ultimaMedicion()!.brazo }} cm</b></li>
+        }
+      </ul>
+    }
+
+        <div class="fotos-comparacion">
+          <div class="foto-item">
+            <span>Antes</span>
+            @if (primeraMedicion()?.fotoUrl) {
+              <img [src]="progresoService.urlCompleta(primeraMedicion()!.fotoUrl)" alt="Antes" />
+            } @else { <div class="sin-foto-grande">Sin foto</div> }
+          </div>
+          <div class="foto-item">
+            <span>Ahora</span>
+            @if (ultimaMedicion()?.fotoUrl) {
+              <img [src]="progresoService.urlCompleta(ultimaMedicion()!.fotoUrl)" alt="Ahora" />
+            } @else { <div class="sin-foto-grande">Sin foto</div> }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+}

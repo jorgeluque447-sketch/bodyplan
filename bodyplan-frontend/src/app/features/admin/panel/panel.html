@@ -1,0 +1,119 @@
+<div class="top">
+  <div>
+    <h2>Panel administrativo</h2>
+    <p>Resumen de actividad del gimnasio</p>
+  </div>
+</div>
+
+@if (cargando()) {
+  <p>Cargando datos...</p>
+} @else if (panel()) {
+  <div class="kpis">
+    <div class="kpi azul">
+      <span>Clientes activos</span>
+      <b>{{ clientesActivos() ?? '—' }}</b>
+      <small>Con cuenta activa</small>
+    </div>
+    <div class="kpi oscuro">
+      <span>Coaches activos</span>
+      <b>{{ coachesActivos() ?? '—' }}</b>
+      <small>Entrenando clientes</small>
+    </div>
+    <div class="kpi alerta">
+      <span>Por vencer</span>
+      <b>{{ porVencer() ?? '—' }}</b>
+      <small>Membresías en los próximos 7 días</small>
+    </div>
+    <div class="kpi verde">
+      <span>Ingresos del mes</span>
+      <b>S/ {{ panel()!.ingresosMes }}</b>
+      <small>Por membresías</small>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Altas de clientes</h3>
+      <p class="sub">Últimos 6 meses</p>
+      <div class="barras">
+        @for (a of panel()!.altasPorMes; track a.mes) {
+          <div class="barra-col">
+            <span class="valor">{{ a.cantidad }}</span>
+            <div class="barra" [style.height.%]="(a.cantidad / maxAltas()) * 78"></div>
+            <span class="etiqueta">{{ a.mes }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Clientes por coach</h3>
+      <p class="sub">Carga actual de cada entrenador</p>
+
+      @if (pastelClientesPorCoach().length === 0) {
+        <p>Todavía no hay clientes asignados.</p>
+      } @else {
+        <div class="pie-wrap">
+          <svg viewBox="0 0 42 42" class="pie">
+            <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="var(--color-borde)" stroke-width="6" />
+            @for (s of pastelClientesPorCoach(); track s.nombre) {
+              <circle
+                cx="21" cy="21" r="15.9" fill="transparent" [attr.stroke]="s.color" stroke-width="6"
+                [attr.stroke-dasharray]="s.dasharray" [attr.stroke-dashoffset]="s.dashoffset"
+              />
+            }
+          </svg>
+          <ul class="leyenda">
+            @for (s of pastelClientesPorCoach(); track s.nombre) {
+              <li><b class="pt" [style.background]="s.color"></b> {{ s.nombre }} · {{ s.cantidad }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-actividad">
+      <h3>Actividad reciente</h3>
+      <p class="sub">Lo último que pasó en el gimnasio</p>
+
+      @if (panel()!.actividadReciente.length === 0) {
+        <p>Todavía no hay actividad registrada.</p>
+      } @else {
+        <ul class="lista">
+          @for (ev of panel()!.actividadReciente; track $index) {
+            <li class="actividad-item">
+              <span>{{ ev.descripcion }}</span>
+              <small>{{ formatoRelativo(ev.fecha) }}</small>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div class="card card-atencion">
+      <h3>Atención requerida</h3>
+      <p class="sub">Para actuar hoy</p>
+
+      <ul class="lista">
+        <li class="atencion-urgente">
+          <span>Clientes sin entrenar 14 días</span>
+          <span class="p r">{{ panel()!.atencionRequerida.sinEntrenar14Dias }}</span>
+        </li>
+        <li class="atencion-aviso">
+          <span>Membresías por vencer</span>
+          <span class="p y">{{ panel()!.atencionRequerida.porVencer }}</span>
+        </li>
+        <li class="atencion-urgente">
+          <span>Coaches bajo 65 de puntaje</span>
+          <span class="p r">{{ panel()!.atencionRequerida.coachesBajoPuntaje }}</span>
+        </li>
+        <li class="atencion-aviso">
+          <span>Rutinas por renovar</span>
+          <span class="p y">{{ panel()!.atencionRequerida.rutinasPorRenovar }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+}

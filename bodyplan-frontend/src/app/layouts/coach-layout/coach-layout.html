@@ -1,0 +1,29 @@
+<div class="app">
+  <aside class="side">
+    <div class="logo">BODY<span>PLAN</span></div>
+
+    <nav class="nav">
+      <a routerLink="mis-clientes" routerLinkActive="on">Mis clientes</a>
+      <a routerLink="evolucion" routerLinkActive="on">Evolución del cliente</a>
+      <a routerLink="rutinas" routerLinkActive="on">Constructor de rutinas</a>
+      <a routerLink="mediciones" routerLinkActive="on">Registrar mediciones</a>
+      <a routerLink="desempeno" routerLinkActive="on">Mi desempeño</a>
+    </nav>
+
+    <button type="button" class="out" (click)="cerrarSesion()">Cerrar sesión</button>
+  </aside>
+
+  <div class="main">
+    <div class="barra-superior">
+      <div class="chip">
+        <div>
+          <b>{{ auth.sesion()?.nombre }}</b>
+          <small>Entrenador</small>
+        </div>
+        <div class="av">{{ iniciales }}</div>
+      </div>
+    </div>
+
+    <router-outlet />
+  </div>
+</div>

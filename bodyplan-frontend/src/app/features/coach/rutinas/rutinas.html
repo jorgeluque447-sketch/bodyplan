@@ -1,0 +1,95 @@
+<div class="top">
+  <div>
+    <h2>Constructor de rutinas</h2>
+    <p>Arma una rutina desde el catálogo y asígnala a tus clientes</p>
+  </div>
+</div>
+
+<div class="tool">
+  <input [(ngModel)]="buscar" (keyup.enter)="buscarAhora()" placeholder="Buscar ejercicio por nombre o grupo muscular" />
+  <button class="btn" (click)="buscarAhora()">Buscar</button>
+</div>
+
+<div class="layout">
+  <div class="catalogo">
+    @if (cargandoEjercicios()) {
+      <p>Cargando ejercicios...</p>
+    } @else if (ejercicios().length === 0) {
+      <p>No se encontraron ejercicios.</p>
+    } @else {
+      <div class="grilla">
+        @for (e of ejercicios(); track e.id) {
+          <div class="tarjeta">
+            <div class="imagen">
+              @if (e.fotoUrl) { <img [src]="ejercicioService.urlCompleta(e.fotoUrl)" [alt]="e.nombre" /> }
+              @else { <span class="sin-foto">Sin foto</span> }
+            </div>
+            <div class="texto">
+              <span class="grupo">{{ e.grupoMuscular }}</span>
+              <h4>{{ e.nombre }}</h4>
+              <p>{{ e.descripcion }}</p>
+            </div>
+            <button class="btn-agregar" [disabled]="idsEnConstruccion().has(e.id)" (click)="agregarAConstruccion(e)">
+              {{ idsEnConstruccion().has(e.id) ? 'Agregado ✓' : 'Agregar a rutina' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="constructor">
+    <h3>Rutina en construcción</h3>
+    @if (construccion().length === 0) {
+      <p class="sub">Agrega ejercicios desde el catálogo</p>
+    } @else {
+      <ul class="lista-construccion">
+        @for (item of construccion(); track item.ejercicio.id) {
+          <li>
+            <div class="nom">{{ item.ejercicio.nombre }}</div>
+            <div class="campos">
+              <input type="number" [(ngModel)]="item.series" min="1" title="Series" />
+              <input [(ngModel)]="item.repeticiones" title="Repeticiones" placeholder="reps" />
+              <input type="number" [(ngModel)]="item.descansoSegundos" min="0" title="Descanso (s)" />
+              <button class="quitar" (click)="quitarDeConstruccion(item.ejercicio.id)">✕</button>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <input class="nombre-rutina" [(ngModel)]="nombreNuevaRutina" placeholder="Nombre de la rutina (ej: Fuerza A)" />
+
+      @if (error()) { <p class="error-general">{{ error() }}</p> }
+
+      <button class="btn ancho" [disabled]="!puedeGuardar || guardando()" (click)="guardarRutina()">
+        {{ guardando() ? 'Guardando...' : 'Guardar rutina' }}
+      </button>
+    }
+  </div>
+</div>
+
+<div class="card mis-rutinas">
+  <h3>Mis rutinas</h3>
+  @if (cargandoRutinas()) {
+    <p>Cargando...</p>
+  } @else if (misRutinasLista().length === 0) {
+    <p>Todavía no has creado ninguna rutina.</p>
+  } @else {
+    <div class="lista">
+      @for (r of misRutinasLista(); track r.id) {
+        <div class="tarjeta-rutina">
+          <h4>{{ r.nombre }}</h4>
+          <p class="sub">{{ r.ejercicios.length }} ejercicios</p>
+          <ul>
+            @for (e of r.ejercicios; track e.idEjercicio) { <li>{{ e.nombre }} · {{ e.series }}x{{ e.repeticiones }}</li> }
+          </ul>
+          <button class="btn-ghost" (click)="abrirAsignar(r)">Asignar a un cliente</button>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+@if (modalAsignarAbierto() && rutinaParaAsignar) {
+  <app-asignar-rutina [rutina]="rutinaParaAsignar" (cerrado)="onAsignarCerrado()" />
+}

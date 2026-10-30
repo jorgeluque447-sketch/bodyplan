@@ -1,0 +1,52 @@
+<div class="top">
+  <div>
+    <h2>Mi membresía</h2>
+    <p>Estado de tu plan en el gimnasio</p>
+  </div>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (mi() && mi()!.estado === 'SIN_MEMBRESIA') {
+  <div class="card">
+    <p>Todavía no tienes una membresía registrada. Pregunta en recepción para activar tu plan.</p>
+  </div>
+} @else if (mi()) {
+  <div class="card">
+    <h3>Plan {{ mi()!.plan }}</h3>
+    <p class="sub">
+      @if (mi()!.estado === 'VENCIDA') {
+        Venció el {{ mi()!.fechaFin }}
+      } @else {
+        Vigente hasta el {{ mi()!.fechaFin }}
+      }
+    </p>
+
+    <ul class="lista">
+      <li>
+        <span>Inicio</span>
+        <b>{{ mi()!.fechaInicio }}</b>
+      </li>
+      <li>
+        <span>Descuento aplicado</span>
+        <b>{{ mi()!.descuentoPorcentaje }}%</b>
+      </li>
+      @if (mi()!.beneficio) {
+        <li>
+          <span>Beneficio</span>
+          <b>{{ mi()!.beneficio }}</b>
+        </li>
+      }
+      <li>
+        <span>Estado</span>
+        <span class="p" [class]="claseDe(mi()!.estado)">{{ textoDe(mi()!.estado) }}</span>
+      </li>
+      @if (mi()!.estado !== 'VENCIDA') {
+        <li>
+          <span>Días restantes</span>
+          <b>{{ mi()!.diasRestantes }}</b>
+        </li>
+      }
+    </ul>
+  </div>
+}

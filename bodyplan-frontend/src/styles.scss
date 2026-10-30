@@ -1,0 +1,37 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'styles/tokens' as *;
+@use 'styles/tema-admin';
+@use 'styles/tema-gym';
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: $font-base;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+h1, h2, h3, h4 {
+  font-family: $font-display;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: $font-base;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-acento, #ffd400);
+    outline-offset: 2px;
+  }
+}

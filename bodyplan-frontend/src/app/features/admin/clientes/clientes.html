@@ -1,0 +1,61 @@
+<div class="top">
+  <div>
+    <h2>Clientes</h2>
+    <p>Gestiona a los clientes del gimnasio</p>
+  </div>
+</div>
+
+<div class="tool">
+  <input
+    [(ngModel)]="buscar"
+    (keyup.enter)="buscarAhora()"
+    placeholder="Buscar cliente por nombre, DNI o correo"
+  />
+  <button class="btn" (click)="buscarAhora()">Buscar</button>
+  <button class="btn" (click)="abrirCrear()">+ Agregar cliente</button>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (clientes().length === 0) {
+  <p>No se encontraron clientes.</p>
+} @else {
+  <div class="lista">
+    @for (c of clientes(); track c.id) {
+      <div class="fila">
+        <div class="nm">
+          <div class="av">{{ inicialesDe(c) }}</div>
+          <div>
+            <b>{{ c.nombre }} {{ c.apePaterno }}</b>
+            <small>DNI {{ c.dni }}</small>
+          </div>
+        </div>
+        <div>
+          <small>Objetivo</small>
+          {{ c.objetivo ?? 'Sin definir' }}
+        </div>
+        <div>
+          <span class="bd">{{ c.activo ? 'ACTIVO' : 'INACTIVO' }}</span>
+        </div>
+        <div class="cf">
+          Coach asignado: <b>{{ c.coachNombre ?? 'Sin asignar' }}</b>
+          <button class="btn-chico" (click)="abrirAsignar(c)">Reasignar coach</button>
+        </div>
+        <div class="acciones">
+          <button class="btn-ghost" (click)="abrirEditar(c)">Editar</button>
+          <button class="btn-ghost" (click)="alternarEstado(c)">
+            {{ c.activo ? 'Desactivar' : 'Activar' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+@if (modalFormAbierto()) {
+  <app-cliente-form [cliente]="clienteEditando" (cerrado)="onFormCerrado($event)" />
+}
+
+@if (modalAsignarAbierto() && clienteParaAsignar) {
+  <app-asignar-coach [cliente]="clienteParaAsignar" (cerrado)="onAsignarCerrado($event)" />
+}

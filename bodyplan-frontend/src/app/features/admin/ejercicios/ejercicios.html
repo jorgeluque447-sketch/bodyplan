@@ -1,0 +1,53 @@
+<div class="top">
+  <div>
+    <h2>Catálogo de ejercicios</h2>
+    <p>Crea, edita y elimina ejercicios</p>
+  </div>
+</div>
+
+<div class="tool">
+  <input
+    [(ngModel)]="buscar"
+    (keyup.enter)="buscarAhora()"
+    placeholder="Buscar ejercicio por nombre o grupo muscular"
+  />
+  <button class="btn" (click)="buscarAhora()">Buscar</button>
+</div>
+
+<div class="centro">
+  <button class="btn grande" (click)="abrirCrear()">Crear ejercicio</button>
+</div>
+
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (ejercicios().length === 0) {
+  <p>No hay ejercicios con esa búsqueda.</p>
+} @else {
+  <div class="grilla">
+    @for (e of ejercicios(); track e.id) {
+      <div class="tarjeta">
+        <div class="imagen">
+          @if (e.fotoUrl) {
+            <img [src]="ejercicioService.urlCompleta(e.fotoUrl)" [alt]="e.nombre" />
+          } @else {
+            <span class="sin-foto">Sin foto</span>
+          }
+        </div>
+        <div class="texto">
+          <span class="grupo">{{ e.grupoMuscular }}</span>
+          <h4>{{ e.nombre }}</h4>
+          <p>{{ e.descripcion }}</p>
+          <p class="como"><b>Cómo hacerlo:</b> {{ e.comoHacerlo }}</p>
+        </div>
+        <div class="acciones">
+          <button class="btn-ghost" (click)="abrirEditar(e)">Editar</button>
+          <button class="btn-rojo" (click)="eliminar(e)">Eliminar</button>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+@if (modalAbierto()) {
+  <app-ejercicio-form [ejercicio]="ejercicioEditando" (cerrado)="onModalCerrado($event)" />
+}

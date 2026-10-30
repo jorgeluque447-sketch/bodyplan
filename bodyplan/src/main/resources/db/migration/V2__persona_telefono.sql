@@ -1,0 +1,1 @@
+ALTER TABLE persona ADD COLUMN telefono VARCHAR(15) NULL AFTER dni;

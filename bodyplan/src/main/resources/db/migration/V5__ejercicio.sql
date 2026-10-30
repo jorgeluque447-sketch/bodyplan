@@ -1,0 +1,11 @@
+CREATE TABLE ejercicio (
+  id_ejercicio BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  grupo_muscular VARCHAR(40) NOT NULL,
+  descripcion VARCHAR(255) NOT NULL,
+  como_hacerlo VARCHAR(500) NOT NULL,
+  foto_url VARCHAR(255) NULL,
+  estado BOOLEAN NOT NULL DEFAULT TRUE,
+  fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT ck_ejercicio_estado CHECK (estado IN (0,1))
+) ENGINE=InnoDB;
